@@ -394,7 +394,7 @@ class ChurnAnalyticsEngine:
     def __init__(self, data, model_name="openai/gpt-oss-20b"):
         self.context = ChurnDataContext(data)
         self.model_name = model_name
-        # Priority: Streamlit secrets → Environment variable → Hardcoded fallback
+        # Priority: Streamlit secrets → Environment variable (never hard-code the key)
         self.api_key = None
         try:
             self.api_key = st.secrets.get("GROQ_API_KEY")
@@ -402,8 +402,6 @@ class ChurnAnalyticsEngine:
             pass
         if not self.api_key:
             self.api_key = os.environ.get("GROQ_API_KEY")
-        if not self.api_key:
-            self.api_key = None
         self.client = None
         if self.api_key:
             try:
